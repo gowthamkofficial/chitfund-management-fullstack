@@ -1,0 +1,55 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Chit Funds</h1>
+    <a routerLink="/chit-funds/create" *ngIf="isAdmin" class="btn btn-primary">
+      + Create New Chit Fund
+    </a>
+  </div>
+
+  <div class="card">
+    <div *ngIf="loading" class="text-center py-8">
+      <p class="text-gray-600">Loading chit funds...</p>
+    </div>
+
+    <div *ngIf="!loading && chitFunds.length === 0" class="text-center py-8">
+      <p class="text-gray-600">No chit funds found</p>
+    </div>
+
+    <div *ngIf="!loading && chitFunds.length > 0" class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Amount (₹)</th>
+            <th>Duration (months)</th>
+            <th>Participants</th>
+            <th>Status</th>
+            <th>Created By</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let chitFund of chitFunds">
+            <td class="font-medium">{{ chitFund.name }}</td>
+            <td>{{ chitFund.amount | number:'1.0-0' }}</td>
+            <td>{{ chitFund.duration }}</td>
+            <td>{{ chitFund.numberOfParticipants }}</td>
+            <td>
+              <span [ngClass]="getStatusClass(chitFund.status)" class="px-3 py-1 rounded-full text-xs font-medium">
+                {{ chitFund.status }}
+              </span>
+            </td>
+            <td>{{ chitFund.createdByName }}</td>
+            <td>
+              <div class="flex space-x-2">
+                <a [routerLink]="['/chit-funds', chitFund.id]" class="text-primary-600 hover:text-primary-700 text-sm">View</a>
+                <a *ngIf="isAdmin" [routerLink]="['/chit-funds', chitFund.id, 'edit']" class="text-blue-600 hover:text-blue-700 text-sm">Edit</a>
+                <button *ngIf="isAdmin" (click)="deleteChitFund(chitFund.id)" class="text-red-600 hover:text-red-700 text-sm">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

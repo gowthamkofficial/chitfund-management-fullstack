@@ -1,0 +1,79 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="card">
+    <h1 class="text-2xl font-bold mb-6">Create Chit Fund</h1>
+    
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+      <!-- Basic Information -->
+      <div class="border-b pb-6">
+        <h2 class="text-lg font-semibold mb-4">Basic Information</h2>
+        
+        <div class="input-group mb-4">
+          <label for="name">Chit Fund Name</label>
+          <input type="text" id="name" formControlName="name" placeholder="Enter chit fund name">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="input-group">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" formControlName="amount" placeholder="100000">
+          </div>
+
+          <div class="input-group">
+            <label for="duration">Duration (months)</label>
+            <input type="number" id="duration" formControlName="duration" placeholder="12">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="input-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" formControlName="startDate">
+          </div>
+
+          <div class="input-group">
+            <label for="participants">Number of Participants</label>
+            <input type="number" id="participants" formControlName="numberOfParticipants" placeholder="10">
+          </div>
+        </div>
+      </div>
+
+      <!-- Installment Configuration -->
+      <div class="border-b pb-6">
+        <h2 class="text-lg font-semibold mb-4">Installment Configuration</h2>
+        
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div class="input-group">
+            <label for="frequency">Installment Frequency</label>
+            <select id="frequency" formControlName="installmentFrequency" class="select">
+              <option *ngFor="let option of frequencyOptions" [value]="option.value">
+                {{ option.label }}
+              </option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="numberOfInstallments">Number of Installments</label>
+            <input type="number" id="numberOfInstallments" formControlName="numberOfInstallments" 
+                   placeholder="12" min="1">
+          </div>
+        </div>
+
+        <div class="input-group" *ngIf="installmentFrequency?.value === 'CUSTOM'">
+          <label for="customGap">Custom Gap (days)</label>
+          <input type="number" id="customGap" formControlName="customGapDays" 
+                 placeholder="30" min="1">
+          <small class="text-gray-500 mt-1 block">Number of days between each installment</small>
+        </div>
+      </div>
+
+      <div class="flex space-x-4">
+        <button type="submit" [disabled]="loading || form.invalid" class="btn btn-primary flex-1">
+          {{ loading ? 'Creating...' : 'Create Chit Fund' }}
+        </button>
+        <button type="button" class="btn btn-secondary flex-1" (click)="form.reset()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
